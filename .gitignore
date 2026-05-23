@@ -1,0 +1,5 @@
+# Ignore everything
+*
+# Except .gitignore and test.py
+!.gitignore
+!test.py
