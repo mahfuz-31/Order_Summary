@@ -3,4 +3,6 @@
 # Except .gitignore and test.py
 !.gitignore
 !fetch_pending_orders_list.py
-!cut_plan_start_date.py
+!cut_plan.py
+!download_pdf.py
+!read_pdf.py
