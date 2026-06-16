@@ -5,7 +5,7 @@ def read_pdf(pdf_path):
     if not os.path.exists(pdf_path):
         print(f"Error: The file {pdf_path} does not exist.")
         return
-
+    result = []
     print(f"Reading PDF file: {pdf_path}")
     try:
         reader = PdfReader(pdf_path)
@@ -26,10 +26,10 @@ def read_pdf(pdf_path):
             print(f"\n--- Page {i + 1} ---")
             text = page.extract_text()
             if text:
-                print(text)
+                result.append(text)
             else:
                 print("[No readable text found on this page]")
-                
+        return result  
     except Exception as e:
         print(f"An error occurred while reading the PDF: {e}")
 

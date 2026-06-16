@@ -35,7 +35,6 @@ def download_order_sheet_pdf(page_url, output_dir=None):
 
     # Resolve relative URL to absolute URL if necessary
     pdf_url = urljoin(page_url, pdf_href)
-    print(f"Found PDF URL: {pdf_url}")
 
     # Determine the output filename based on the order number (e.g. 2026/6573)
     parsed_url = urlparse(page_url)
@@ -59,12 +58,13 @@ def download_order_sheet_pdf(page_url, output_dir=None):
         # Save in the same directory as this script
         output_dir = os.path.dirname(os.path.abspath(__file__))
     
-    output_path = os.path.join(output_dir, filename)
-    print(f"Downloading PDF to: {output_path}")
+    # Create order_sheets subdirectory
+    order_sheets_dir = os.path.join(output_dir, "order_sheets")
+    output_path = os.path.join(order_sheets_dir, filename)
 
     # Download and save the PDF
     try:
-        os.makedirs(output_dir, exist_ok=True)
+        os.makedirs(order_sheets_dir, exist_ok=True)
         pdf_response = requests.get(pdf_url, headers=headers, stream=True)
         pdf_response.raise_for_status()
         
@@ -77,8 +77,6 @@ def download_order_sheet_pdf(page_url, output_dir=None):
             for chunk in pdf_response.iter_content(chunk_size=8192):
                 if chunk:
                     f.write(chunk)
-        
-        print(f"Success! PDF downloaded and saved successfully to: {output_path}")
         return output_path
     except Exception as e:
         print(f"Error downloading the PDF: {e}")
