@@ -11,6 +11,6 @@ import pandas as pd
 #     frs = row["FRS"]
 #     download_order_sheet_pdf("http://192.168.13.253/mymun/Work%20Order/combineSearchResult.php?Welcome=7&GetOrderNO=" + frs)
 
-pdf_content = read_pdf("order_sheets\Order_Sheet_2026_12347.pdf")
-print("\nPDF Content (list of pages):")
-print(pdf_content)
+# pdf_content = read_pdf("order_sheets\Order_Sheet_2026_12347.pdf")
+# print("\nPDF Content (list of pages):")
+# print(pdf_content)
